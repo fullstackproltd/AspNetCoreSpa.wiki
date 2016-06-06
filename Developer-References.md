@@ -1,0 +1,18 @@
+## Few references for developer
+
+1. Find .net process id to attach to debugger (in command line) e.g VS Code debug attach in launch.json file.
+ * wmic
+ * process where caption="dotnet.exe" get ProcessId
+
+2. Upgrade from tsd to typings
+ * npm uninstall tsd
+ * rm -rf typings
+ * npm install typings
+ * typings init --upgrade
+ * rm tsd.json
+ * typings install
+ * Add typings/main and typings/main.d.ts in tsconfig.json's exclude section to avoid duplicate identifiers during compilation
+
+3. Webpack stats analyser
+ * webpack --config config/webpack.config.js --profile --json > stats.json
+ * then feed stats.json file into "https://webpack.github.io/analyse/"
