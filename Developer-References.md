@@ -15,4 +15,8 @@
 
 3. Webpack stats analyser
  * webpack --config config/webpack.config.js --profile --json > stats.json
- * then feed stats.json file into "https://webpack.github.io/analyse/"
+ * then feed stats.json file into "https://webpack.github.io/analyse/"3. Webpack stats analyser
+4. NPM useful commands:
+ * npm oudated (list packages which are outdated)
+ * npm view packagenamexxx version (see the latest package available on npm)
+
