@@ -20,3 +20,12 @@
  * npm oudated (list packages which are outdated)
  * npm view packagenamexxx version (see the latest package available on npm)
 
+5. Squash all commits:
+ * git checkout --orphan new-master master
+ * git commit -m "Enter commit message for your new initial commit"
+
+- Overwrite the old master branch reference with the new one
+ * git branch -M new-master master
+
+- Force push to update remote branch
+ * git push origin master -f
