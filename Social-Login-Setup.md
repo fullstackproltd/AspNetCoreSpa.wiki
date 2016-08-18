@@ -47,6 +47,8 @@ In order to get social login working in this applicaiton, Follow these steps:
             //     ClientSecret = Configuration["Authentication:LinkedIn:ClientSecret"]
             // });
 
+2) Enter secrets for each login provider which you want to use
+
 The reason to comment these lines for this repo is because this website is deployed on Azure and if secrets are empty strings in appsettings.json (which they are at the moment) then demo site will throw exceptions. Secrets cannot be exposed for security reason. Therefore for each social login you need to setup an application on their developers website and add those secrets in appsettings.json file.
 
 For more information on setting up application on third party login provider, follow this example:
