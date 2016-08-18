@@ -1,6 +1,6 @@
 In order to get social login working in this applicaiton, Follow these steps:
 
-1) Following lines are commented in Startup.cs, because this website is deployed on Azure and secrets cannot be exposed in appsettings.json file. If we un comment these middlewares then web server throws exception, so we need to setup these clientids and secrets for app to work:
+1) Following lines should be un-commented in Startup.cs
 
 
             // Facebook Auth
@@ -47,3 +47,7 @@ In order to get social login working in this applicaiton, Follow these steps:
             //     ClientSecret = Configuration["Authentication:LinkedIn:ClientSecret"]
             // });
 
+The reason to comment these lines for this repo is because this website is deployed on Azure and if secrets are empty strings in appsettings.json (which they are at the moment) then demo site will throw exceptions. Secrets cannot be exposed for security reason. Therefore for each social login you need to setup an application on their developers website and add those secrets in appsettings.json file.
+
+For more information on setting up application on third party login provider, follow this example:
+https://docs.asp.net/en/latest/security/authentication/sociallogins.html
