@@ -26,6 +26,9 @@
 
 - Overwrite the old master branch reference with the new one
  * git branch -M new-master master
+- Squash all commits of a feature branch before merge into master
+ * git checkout master
+ * git merge --squash featurebranch
 
 - Force push to update remote branch
  * git push origin master -f
