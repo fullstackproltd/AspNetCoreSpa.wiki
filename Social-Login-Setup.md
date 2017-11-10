@@ -1,56 +1,67 @@
-In order to get social login working in this applicaiton, Follow these steps:
+In order to get social logins working , You need to first create applications and generate ids, secrets etc from respective social providers' website:
 
-1) Uncomment appropriate social login in Server/Extensions/ApplicationBuilderExtensions.cs
+For more information on creating application and finding these secrets follow this link:
 
+https://docs.microsoft.com/en-gb/aspnet/core/security/authentication/social/index
 
-        // // Facebook Auth
-            // app.UseFacebookAuthentication(new FacebookOptions()
-            // {
-            //     AppId = Startup.Configuration["Authentication:Facebook:AppId"],
-            //     AppSecret = Startup.Configuration["Authentication:Facebook:AppSecret"]
-            // });
-            // // Google Auth
-            // app.UseGoogleAuthentication(new GoogleOptions()
-            // {
-            //     ClientId = Startup.Configuration["Authentication:Google:ClientId"],
-            //     ClientSecret = Startup.Configuration["Authentication:Google:ClientSecret"]
-            // });
-            // // Twitter Auth
-            // // https://apps.twitter.com/
-            // app.UseTwitterAuthentication(new TwitterOptions()
-            // {
-            //     ConsumerKey = Startup.Configuration["Authentication:Twitter:ConsumerKey"],
-            //     ConsumerSecret = Startup.Configuration["Authentication:Twitter:ConsumerSecret"]
-            // });
-            // // Microsoft Auth
-            // // https://apps.dev.microsoft.com/?mkt=en-us#/appList
-            // app.UseMicrosoftAccountAuthentication(new MicrosoftAccountOptions()
-            // {
-            //     ClientId = Startup.Configuration["Authentication:Microsoft:ClientId"],
-            //     ClientSecret = Startup.Configuration["Authentication:Microsoft:ClientSecret"]
-            // });
+I have also provided a link to respective social provider's app creation page above their configuration in [this](https://github.com/asadsahi/AspNetCoreSpa/blob/master/Server/Extensions/ServiceCollectionExtensions.cs) file:
+```
+  // https://console.developers.google.com/projectselector/apis/library?pli=1
+               .AddGoogle(options =>
+               {
+                   options.ClientId = Startup.Configuration["Authentication:Google:ClientId"];
+                   options.ClientSecret = Startup.Configuration["Authentication:Google:ClientSecret"];
+               })
+               .AddFacebook(options =>
+               {
+                   options.AppId = Startup.Configuration["Authentication:Facebook:AppId"];
+                   options.AppSecret = Startup.Configuration["Authentication:Facebook:AppSecret"];
+               })
+               // https://apps.twitter.com/
+               .AddTwitter(options =>
+               {
+                   options.ConsumerKey = Startup.Configuration["Authentication:Twitter:ConsumerKey"];
+                   options.ConsumerSecret = Startup.Configuration["Authentication:Twitter:ConsumerSecret"];
+               })
+               // https://apps.dev.microsoft.com/?mkt=en-us#/appList
+               .AddMicrosoftAccount(options =>
+               {
+                   options.ClientId = Startup.Configuration["Authentication:Microsoft:ClientId"];
+                   options.ClientSecret = Startup.Configuration["Authentication:Microsoft:ClientSecret"];
+               });
 
-            // // Note: Below social providers are supported through this open source library:
-            // // https://github.com/aspnet-contrib/AspNet.Security.OAuth.Providers
+```
 
-            // // Github Auth
-            // // https://github.com/settings/developers
-            // app.UseGitHubAuthentication(new GitHubAuthenticationOptions
-            // {
-            //     ClientId = Startup.Configuration["Authentication:Github:ClientId"],
-            //     ClientSecret = Startup.Configuration["Authentication:Github:ClientSecret"]
-            // });
+Once you have these ids/secrets for social providers, use them in appsettings.json file and replace hardcoded "ChangeMe" text. Here is the current config looks like:
 
-            // app.UseLinkedInAuthentication(new LinkedInAuthenticationOptions
-            // {
-            //     ClientId = Startup.Configuration["Authentication:LinkedIn:ClientId"],
-            //     ClientSecret = Startup.Configuration["Authentication:LinkedIn:ClientSecret"]
-            // });
+```
+ "Authentication": {
+    "Google": {
+      "ClientId": "ChangeMe",
+      "ClientSecret": "ChangeMe"
+    },
+    "Facebook": {
+      "AppId": "ChangeMe",
+      "AppSecret": "ChangeMe"
+    },
+    "Microsoft": {
+      "ClientId": "ChangeMe",
+      "ClientSecret": "ChangeMe"
+    },
+    "Twitter": {
+      "ConsumerKey": "ChangeMe",
+      "ConsumerSecret": "ChangeMe"
+    },
+    "Github": {
+      "ClientId": "ChangeMe",
+      "ClientSecret": "ChangeMe"
+    },
+    "LinkedIn": {
+      "ClientId": "ChangeMe",
+      "ClientSecret": "ChangeMe"
+    }
+```
 
+Note: I will keep on adding more social providers, but for now we only have middlewares available for Google/Facebook/Twitter & Microsoft.
 
-2) Enter secrets for each login provider which you want to use
-
-The reason to comment these lines for this repo is because this website is deployed on Azure and if secrets are empty strings in appsettings.json (which they are at the moment) then demo site will throw exceptions. Secrets cannot be exposed for security reason. Therefore for each social login you need to setup an application on their developers website and add those secrets in appsettings.json file.
-
-For more information on setting up application on third party login provider, follow this example:
-https://docs.asp.net/en/latest/security/authentication/sociallogins.html
+Give it a try and if you have any propblem, raise an [issue](https://github.com/asadsahi/AspNetCoreSpa/issues).
