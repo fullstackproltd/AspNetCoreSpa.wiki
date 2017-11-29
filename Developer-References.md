@@ -32,3 +32,6 @@
 
 - Force push to update remote branch
  * git push origin master -f
+
+# Service worker behind insecure localhost certificate: (enable using this flag)
+chrome://flags/#allow-insecure-localhost
