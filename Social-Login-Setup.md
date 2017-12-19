@@ -61,7 +61,8 @@ Once you have these ids/secrets for social providers, use them in appsettings.js
       "ClientSecret": "ChangeMe"
     }
 ```
+Other social providers are added using external libraries. See csproj file for additional packages.
 
-Note: I will keep on adding more social providers, but for now we only have middlewares available for Google/Facebook/Twitter & Microsoft.
+Note: When deploying in production make sure the host url in appsettings.json file correspond to your production host url.
 
 Give it a try and if you have any propblem, raise an [issue](https://github.com/asadsahi/AspNetCoreSpa/issues).
